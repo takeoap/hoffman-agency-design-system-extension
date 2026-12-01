@@ -128,7 +128,7 @@ Each entry: **BEST FOR** (when to pick it) · **THE ONE POINT** (what must domin
 - BEST FOR: an alternative cover when you want the multicolor edge device instead of the storyline line.
 - THE ONE POINT: one idea, huge. The spectrum bar carries the brand energy; the type carries the idea.
 - SLOTS: eyebrow pill (client · engagement · year) → title (≤8 words, one italic word, 130px+) → subtitle (≤14 words).
-- SURFACES: navy ground; full-height spectrum bar flush left; white+lime logo.
+- SURFACES: navy ground; full-height spectrum bar flush left; 1-colour white logo.
 - KEEP IT HONEST: the bar is the only ornament. No body copy.
 
 **L02 · Section divider**
@@ -156,7 +156,7 @@ Each entry: **BEST FOR** (when to pick it) · **THE ONE POINT** (what must domin
 
 **L08 · Statement + support**
 - BEST FOR: landing one point of view.
-- THE ONE POINT: the claim, set 72–96px, one italic word.
+- THE ONE POINT: the claim, one italic word — statement tier, 120–132px (60–66pt), when the type has the full width; 88–100px (44–50pt) when it shares the frame with an image half.
 - SLOTS: eyebrow → headline → ≤30-word support → optional one annotation.
 - SURFACES: paper, navy, or a colour block.
 - KEEP IT HONEST: the support extends the headline, never restates it. Resist a second paragraph.
@@ -461,7 +461,7 @@ Lead each section with one dominant colour and **change it between sections.** A
 
 `Cover navy → Sec 1 lime → Sec 2 purple → Sec 3 teal → Sec 4 lavender → Close navy`
 
-Within a section, keep content slides mostly on **paper** (white/sand cards) so the coloured dividers and the occasional colour-block statement do the punctuating. Lime and cyan are *light* surfaces — navy type only. Navy, purple, teal, lavender are *dark* surfaces — white or light-accent type. Every pair must clear WCAG (see `preview/brand-color-pairings.html`).
+Within a section, keep content slides mostly on **paper** (white/sand cards) so the coloured dividers and the occasional colour-block statement do the punctuating. Lime, cyan and lavender are *light* surfaces — navy type (white on lavender is 3.1:1, large display only). Navy, purple and teal are *dark* surfaces — white or light-accent type. Every pair must clear WCAG (see `preview/brand-color-pairings.html`).
 
 **Deck shape (new-relationship decks).** Don't apply "lean / one-point" to the *whole* deck: the **creds/about** section earns a real multi-slide run (breadth is the argument for a first meeting), the **content** section stays lean, and the deck **ends on a dedicated giant-word close** (L45 / L30), never a compressed sign-off. See `CLAUDE.md §11`.
 

@@ -10,6 +10,7 @@ You are looking at **The Hoffman Agency design system**: brand tokens, fonts, lo
 
 **Then read by task — what you're being asked to make:**
 - **A deck / presentation / any fixed 1920×1080 slide** → `LAYOUTS.md` (the 48-layout library, L01–L51 — pick a named layout, don't free-style) + `CLAUDE.md §§1–12` (slide type scale, "fill the frame," imagery, declutter, editorial headlines, structure, color, Fluent emoji, **Presenter-vs-Document mode**). Build from `templates/deck/Deck.dc.html`. **Decide the deck's mode first (§12).**
+- **A PowerPoint file** (working in the PowerPoint add-in, restyling an existing `.pptx`, or turning data into slides) → `POWERPOINT.md` + `templates/powerpoint/Hoffman.potx`. That file restates these SOPs in points and PowerPoint layout names, adds the deck rhythm rules, and carries the restyle and data-deck procedures. Do not translate the HTML template shape by shape.
 - **A web page / marketing site** → `README.md` web sections + `ui_kits/website/` (real components) + `DESIGN.md` web type scale. Web posture: generous whitespace, sparse imagery, 1240px measure.
 - **A product app / dashboard / workflow UI** → `README.md` app sections + `ui_kits/app/` (product primitives) + `DESIGN.md` component guidance. App posture: dense but calm, scannable, native controls, compact panels, no marketing hero composition.
 - **A social tile / one-pager** → the matching folder in `templates/` (`social-tile/`, `one-pager/`).
@@ -48,6 +49,10 @@ This design system serves **two media with different physics**, and their rules 
 
 DESIGN.md still governs **color, fonts, the italic-word move, the Storyline motif, annotations, and voice** — those are brand-wide and apply to both media. It's only the *web layout/scale/density/imagery* posture that slides override.
 
+**Also slide-only — the expressive devices.** DESIGN.md's web bans on gradients, rounded corners and looping motion yield on slides to a *named, limited* set that already lives in the layout library: the spectrum edge bar (L31/L32), textured icon cards (L12), cascade stat boxes (L33), rounded image cells (bento L42–L44, roster L15, audience cards L13) and ambient motion on covers and dividers. Budget: **at most one device per slide, on at most one slide in four**, and nothing outside this list — no new gradients, glows or rounded cards on ordinary content slides. This is what keeps a deck varied without tipping into chaos. (In PowerPoint only the spectrum bar exists — see `POWERPOINT.md`.)
+
+**Rules beat the template.** Where a layout in `templates/deck/Deck.dc.html` disagrees with these SOPs (type below the floors, an empty lower third), follow the SOPs, not the example.
+
 ## 1. Slides use a SLIDE type scale, not a web type scale
 Canvas is 1920×1080 → **1pt = 2px** (a 13.33″-widescreen point doubles into px). Translate PowerPoint point sizes accordingly. **Every size in this system is quoted in BOTH units — px first, pt in parens — so pixel-based tools (browsers, image generators) and point-based tools (PowerPoint, Keynote, print) can each read the spec directly; when you write a new size anywhere, give both.** **These are FLOORS — bias to the top of every range; the display tiers are "size-to-fit," not caps: cover and closing words should grow until they fill the frame on 1–2 lines.**
 - **≤ 3 distinct type sizes per slide.** (A stat's or a hero word's giant number can be a deliberate 4th.)
@@ -55,7 +60,7 @@ Canvas is 1920×1080 → **1pt = 2px** (a 13.33″-widescreen point doubles into
 - **Body copy: 30–36px (15–18pt), default 32px.** Never the old 28px (14pt) "safe" body, and never a 14–18px web size. Dense reference artefacts (plan-on-a-page L10, scope table L24) may drop body toward 24–28px *only* when the table itself is the point.
 - **Subhead / lead-in: 40–52px (20–26pt), default 44px.**
 - **Content / slide title · case-study headline: 64–80px (32–40pt).** Bias to 72–80.
-- **Statement & section-divider title: 120–132px (60–66pt).** The "about us / big claim / section name" tier — display, NOT the 64–80 content-title tier.
+- **Statement & section-divider title: 120–132px (60–66pt).** The "about us / big claim / section name" tier — display, NOT the 64–80 content-title tier. When the claim shares the frame with an image half (the L08 split), 88–100px (44–50pt) is the floor.
 - **Cover / hero title: 176px+ (88pt+), as large as fits on 1–2 lines** — covers only. Stretched-letter treatments welcome.
 - **Closing giant word: ~240px (~120pt)** — the deck's loudest single word.
 - Pick ~3 tiers per slide (e.g. eyebrow 22 + body 32 + title 76). Don't ladder through five sizes.
@@ -93,7 +98,7 @@ One point per slide; minimum on the page, rest narrated by the speaker; visible 
 The web rule that caps each secondary at ~10% exists to keep *webpages* uniform. **On a deck it is the wrong instinct** — it's what makes AI decks look navy-paper-navy-paper and one-tracked. For slides:
 - **Move through the full palette deliberately.** Different sections, dividers, audiences, or themes should own their *own* full-color surface (a teal Landscape section, a purple Audience section, a lime Ideas section, a violet About section…). Color carries structure and rhythm.
 - **Map color to meaning where you can** — one surface/accent per section or per repeated entity (e.g. each audience persona keeps its accent across every slide it appears on). This is what makes a deck feel multi-dimensional instead of decorative.
-- **The only color rules that still bind on slides:** (1) **WCAG contrast** for every type-on-surface pair (≥4.5 body, ≥3 large/bold — lime/cyan surfaces take navy type, navy/purple/teal take white/light); (2) **one dominant color per individual slide** so each slide has a clear mood — *variety lives across slides, not crammed within one*; (3) the 2-color logo still only sits on navy/lime/paper (white logo on any secondary surface).
+- **The only color rules that still bind on slides:** (1) **WCAG contrast** for every type-on-surface pair (≥4.5 body, ≥3 large/bold — lime/cyan/lavender surfaces take navy type, navy/purple/teal take white/light); (2) **one dominant color per individual slide** so each slide has a clear mood — *variety lives across slides, not crammed within one*; (3) the logo follows the background — 2-color navy + lime on paper/light, 1-color navy on lime, 1-color white on navy and on every secondary; never the white + lime mix.
 - Paper/white/sand and navy are still the connective tissue — let color *punctuate* the narrative (cover, sections, key-idea and stat moments), not vibrate on every single slide.
 
 ## 8. Fluent emoji — a DEFAULT storytelling device on slides, not a garnish
@@ -133,4 +138,4 @@ A deck is built for the eyes in the room **or** to be read alone — never both.
 - **Templates:** the 48-layout `templates/deck/` library is the **single deck template** and **carries the Mode tweak** (Presenter reflows to sparse + speaker notes; Document reveals the depth on-slide) — set it in Tweaks, then author every kept layout in that one chosen mode. The full worked demonstration of the whole system is `slides/Hoffman Brand Guidelines.html`.
 
 ---
-**Status:** the slide-design SOPs in this file are established across all **48 layouts** in `templates/deck/Deck.dc.html` (codes L01–L51, catalogued in `LAYOUTS.md`). As the user uploads further layouts, copy them against these SOPs and keep `LAYOUTS.md` + the deck count (README, SKILL.md) in sync.
+**Status:** the slide-design SOPs in this file govern all **48 layouts** in `templates/deck/Deck.dc.html` (codes L01–L51, catalogued in `LAYOUTS.md`). Not every HTML layout meets them yet: measured in December 2026, 22 of the 48 set their largest type below the 64px content-title floor (mostly L20–L26 and L34–L37). The PowerPoint template (`templates/powerpoint/`, 35 layouts) is built to the SOPs. As the user uploads further layouts, copy them against these SOPs and keep `LAYOUTS.md` + the deck count (README, SKILL.md) in sync.

@@ -1,5 +1,58 @@
 # Changelog
 
+## 2026-12-01
+
+### What these changes improve
+
+Decks are now built in PowerPoint itself, so the brand ships as a real PowerPoint
+template instead of only as HTML and written rules. The colour guidance no longer
+recommends pairs that fail its own contrast rule, and several rules that
+contradicted each other across files now say one thing.
+
+### Added
+
+- `templates/powerpoint/Hoffman.potx`: a native PowerPoint template with the brand
+  theme (colours, Poppins), one master and 35 named layouts at the slide type scale.
+  Also a filled layout gallery deck, a contact sheet and `layouts.json`.
+- `POWERPOINT.md`: rules for real PowerPoint files, in points and layout names. It
+  includes deck rhythm rules, a procedure for restyling an existing deck, a
+  procedure for building a deck from data, and a short block to paste into the
+  add-in's Instructions field.
+- `assets/powerpoint/`: PNG exports of the logos, the Storyline and the 67 Fluent emoji.
+- `tools/build_powerpoint_template.py` and `tools/build_powerpoint_gallery.py`.
+- Validator checks: every PowerPoint layout is listed in `POWERPOINT.md`, and the
+  text-accent token clears WCAG AA on paper and white.
+
+### Fixed
+
+- `--fg-accent` pointed at `#A7BC00`, described as the WCAG-safe lime for text on
+  light. It is 2.1:1 on white. It now points at a new `--tha-lime-700` (`#6B7800`,
+  4.7:1 on paper); `#A7BC00` stays as a non-text accent. Docs updated to match.
+- The example of an allowed colour pairing ("lavender on teal") is 2.3:1. Replaced
+  with pairs that pass.
+- Lavender was listed as a dark surface taking white type (3.1:1). It now takes navy
+  type everywhere.
+- Link hover on light surfaces went purple to lavender (2.9:1). It now goes to navy.
+- Logo on navy: the deck template, `LAYOUTS.md`, `DESIGN.md` and `CLAUDE.md` used or
+  allowed the white + lime reverse, which the logo rules call deprecated. All now
+  use the 1-colour white logo on navy.
+- Emoji rules: the "max 3, never as bullets" rule is now scoped to unicode emoji typed
+  into copy; Fluent emoji on slides follow `CLAUDE.md` section 8.
+- Statement title size was given as three different ranges. `LAYOUTS.md` and the
+  template comment now match `CLAUDE.md` section 1.
+- `CLAUDE.md` section 0 now names the slide-only expressive devices (spectrum bar,
+  textured cards, cascade boxes, rounded image cells, ambient motion) with a budget,
+  and says the SOPs win where the HTML template disagrees.
+
+### Decisions to confirm
+
+- The darker text lime (`#6B7800`) is new. If lime-toned text on light should
+  not exist at all, point `--fg-accent` at navy instead.
+- White logo on navy follows the written logo rule. If the white + lime reverse is
+  still wanted, revert that change and update the logo rule instead.
+- The rhythm numbers in `POWERPOINT.md` section 5 and the device budget in
+  `CLAUDE.md` section 0 are starting values.
+
 ## 2026-07-03
 
 ### What these changes improve

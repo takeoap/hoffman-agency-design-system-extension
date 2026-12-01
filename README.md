@@ -39,7 +39,8 @@ use the routing rules below.
 
 | If the user asks for | Use these rules first | Do not do this |
 |---|---|---|
-| Slides, decks, PowerPoint, Keynote | `CLAUDE.md` + `LAYOUTS.md`; if unavailable, use the slide quick rules below | Do not apply web whitespace/type scale |
+| A PowerPoint file — in the PowerPoint add-in, restyling an existing deck, or data → slides | `POWERPOINT.md` + `templates/powerpoint/Hoffman.potx` | Do not rebuild the HTML template shape by shape; use the named layouts |
+| HTML slides, decks, Keynote | `CLAUDE.md` + `LAYOUTS.md`; if unavailable, use the slide quick rules below | Do not apply web whitespace/type scale |
 | Marketing site or landing page | `DESIGN.md`, `colors_and_type.css`, `ui_kits/website/` | Do not use dashboard density |
 | Product app, dashboard, portal, workflow UI | `DESIGN.md`, `ui_kits/app/`, `ui_kits/app/COMPONENTS.md` | Do not start with a marketing hero |
 | Social tile or carousel | `templates/social-tile/`, `PROMPTS.md` | Do not use tiny type or decorative clutter |
@@ -77,6 +78,7 @@ The design system is organized so every file name corresponds to how it's used. 
 CLAUDE.md               · slide/deck SOPs — the authority for slides & office docs (precedence: see §0)
 LLM_ENTRYPOINT.md       · shortest task router for Claude, ChatGPT and other design agents
 LAYOUTS.md              · deck layout library (48 layouts, L01–L51) + slide best-practice guide
+POWERPOINT.md           · rules for real PowerPoint files: template, layouts, rhythm rules, restyle + data procedures
 DESIGN.md               · Google design.md spec — machine-readable single source of truth
 README.md               · this file (the human read of the brand: content, visual, iconography)
 SKILL.md                · agent-skill manifest
@@ -91,6 +93,8 @@ colors_and_type.css     · all color + type tokens as CSS variables (the compile
 _ds_bundle.js · _ds_manifest.json · _adherence.oxlintrc.json   · COMPILER-GENERATED — do not hand-edit unless mechanically syncing an export when the compiler is unavailable
 tools/validate-design-system.js · static catalog + manifest consistency checks
 tools/smoke-html-catalog.js · local HTML asset + bundle export smoke checks
+tools/build_powerpoint_template.py · builds templates/powerpoint/Hoffman.potx + layouts.json (Python, standard library)
+tools/build_powerpoint_gallery.py  · builds the filled layout gallery deck (needs python-pptx + Pillow)
 
 docs/                   · portable exports + demos — self-contained, NOT part of the compiled system
   portable-brand-brief-social.md      · paste-into-Lovart brand brief for social tiles
@@ -110,6 +114,7 @@ assets/
     fluent-emoji.js                 · <fluent-emoji> web component; local-first, CDN fallback
     color/                          · localized static color SVGs (offline hero set)
     animated/                       · localized animated APNGs (offline hero set)
+  powerpoint/                       · PNG exports for PowerPoint: logos, Storyline, and the 67 Fluent emoji (emoji/)
   annotations/                      · 76 hand-drawn marks across 6 categories
     underline·circle·arrow·tick·cross·accent   · 13·15·14·11·11·12
 
@@ -131,6 +136,7 @@ templates/              · reusable DC starting points consuming projects copy (
   deck/                 · Deck.dc.html — the 48-layout presentation library (L01–L51); the ONE deck template — carries the Presenter/Document Mode toggle + the balloon cover (+ deck-stage.js, ds-base.js, support.js)
   one-pager/            · OnePager.dc.html — print, Letter
   social-tile/          · SocialTile.dc.html — square social
+  powerpoint/           · Hoffman.potx — native PowerPoint template (theme, master, 35 named layouts) + Hoffman-layout-gallery.pptx, Hoffman-layouts.jpg, layouts.json. Rules: POWERPOINT.md
 
 slides/                 · the CI/VI demonstration deck (not a template)
   Hoffman Brand Guidelines.html              · the live brand guidelines deck
@@ -164,7 +170,7 @@ Run the dependency-free catalog check before shipping repo changes:
 npm run validate
 ```
 
-It verifies component source paths, manifest card/template paths, `@dsCard` and `@template` metadata, UI-kit README file references, the deck layout count, and the live guidelines deck slide count. The generated files should normally come from the design-system compiler; if the compiler is unavailable and a generated export must be synced manually, keep the change mechanical and run validation afterwards.
+It verifies the PowerPoint template index against `POWERPOINT.md`, that the text-accent token clears WCAG AA, component source paths, manifest card/template paths, `@dsCard` and `@template` metadata, UI-kit README file references, the deck layout count, and the live guidelines deck slide count. The generated files should normally come from the design-system compiler; if the compiler is unavailable and a generated export must be synced manually, keep the change mechanical and run validation afterwards.
 
 Run the smoke check when changing catalog HTML, demos, or generated component
 exports:
@@ -214,7 +220,7 @@ Seven attributes, applied together. Smart leads with substance, Human keeps it g
 - Ellipses ("…") sparingly; never as "keep reading" filler.
 
 ### Emoji, jargon, clichés
-- **Emojis are part of the brand** — used sparingly *with* text for visual storytelling, not as decoration. Rule: **no more than 3 emojis per page/slide**. Paired with copy: "Goodbye client rosters. Hello ecosystems 🪐" / "Available to 📂 download here". Cross-platform variance (Apple / Google / Microsoft / Samsung) is fine — they'll look slightly different on each system, that's expected.
+- **Emojis are part of the brand** — used sparingly *with* text for visual storytelling, not as decoration. Rule for emoji typed into copy: **no more than 3 per page/slide**. (On slides, a Fluent emoji used as the slide's graphic, or one per row as a consistent set of markers, follows `CLAUDE.md §8` instead.) Paired with copy: "Goodbye client rosters. Hello ecosystems 🪐" / "Available to 📂 download here". Cross-platform variance (Apple / Google / Microsoft / Samsung) is fine — they'll look slightly different on each system, that's expected.
 - **No agency jargon:** "synergies", "leverage", "at the intersection of", "best-in-class", "storytelling through the lens of…". Say what you mean.
 - No "revolutionary", "game-changing", "disruptive". We help clients *not* sound like that.
 
@@ -254,10 +260,10 @@ The brand has three distinct copy moves used to keep slides feeling distinctivel
 
 ### Color
 - **Primary:** Navy `#182D43` and Lime `#D2EB00`. Navy does the structural work (backgrounds, type, rules). Lime is the accent — used in short bursts: underlines, highlights, the storyline squiggle, a single CTA button, an eyebrow dot.
-- **Secondary:** Lavender `#CB65FF`, Purple `#6103B9`, Cyan `#86FFF1`, Teal `#145F7B`. Lead each layout with **one dominant secondary as its "mood"**, then bring a second color in as accent or type. **Cross-pollination is now allowed** — any two brand colors may be combined, *including across the warm/cool pairs* (e.g. lavender type on teal, cyan on purple) — **so long as the combination clears WCAG** (≥ 4.5 for body, ≥ 3 for large/bold). The old "never cross the pairs" ban was a taste rule; it's retired — **contrast is the gate, not pairing.** See `preview/brand-color-pairings.html` for every validated combination. Token names remain `--tha-violet` / `--tha-aqua` for stability; display names are Lavender and Cyan.
+- **Secondary:** Lavender `#CB65FF`, Purple `#6103B9`, Cyan `#86FFF1`, Teal `#145F7B`. Lead each layout with **one dominant secondary as its "mood"**, then bring a second color in as accent or type. **Cross-pollination is now allowed** — any two brand colors may be combined, *including across the warm/cool pairs* (e.g. cyan type on purple, lime on teal — but not lavender on teal, which is 2.3:1) — **so long as the combination clears WCAG** (≥ 4.5 for body, ≥ 3 for large/bold). The old "never cross the pairs" ban was a taste rule; it's retired — **contrast is the gate, not pairing.** See `preview/brand-color-pairings.html` for every validated combination. Token names remain `--tha-violet` / `--tha-aqua` for stability; display names are Lavender and Cyan.
 - **Color as a surface:** the whole palette can carry a section as a **bold color block**, not just navy and paper. Set a brand color as the background and a WCAG-passing brand color as the headline (white or navy do the heavy lifting; cross-pollinated accents like cyan-on-purple are encouraged). The pairings card lists, for each surface, exactly which colors work as type and at what size. Lime and cyan are *light* surfaces — pair them with navy/dark type, never white.
 - **Neutrals & surfaces:** two valid light models. **Default** — a warm **paper page** (`--bg-1` `#FAFAF7`) with **white cards** (`--bg-2`). **Alternative** — a **pure-white page** with **warm sand cards** (`--tha-sand` `#F1EFE7`): add `class="tha-theme-white"` to a section and its cards remap automatically. Always step page → card one notch; never paper-on-paper or white-on-white (the ~1.5% delta is too faint to read as elevation). See `preview/brand-surfaces.html`.
-- **Contrast rule:** lime is an *accent*, not a text color on white (fails WCAG). For text/accent-on-light use `--fg-accent` (#A7BC00) or navy. Lime text is fine on navy. The full pair-by-pair scoring lives in `preview/brand-contrast-matrix.html` — reliable text pairs are navy/lime, navy/cyan, navy/paper, white/navy, white/purple; lime and cyan are background colors only.
+- **Contrast rule:** lime is an *accent*, not a text color on white (fails WCAG). For text on light use navy, or `--fg-accent` (#6B7800, 4.7:1 on paper) for a lime-toned label; `--tha-lime-600` (#A7BC00) is 2.1:1 and is for non-text accents only. Lime text is fine on navy. The full pair-by-pair scoring lives in `preview/brand-contrast-matrix.html` — reliable text pairs are navy/lime, navy/cyan, navy/paper, white/navy, white/purple; lime and cyan are background colors only.
 - No gradients. If a "gradient" is needed, use a 2-color split or a hand-drawn overlay instead.
 
 ### Type
@@ -269,7 +275,7 @@ The brand has three distinct copy moves used to keep slides feeling distinctivel
 - **Hierarchy rule:** one hero idea per screen, set huge (up to 120px Poppins). Everything else shrinks hard. Generous vertical space between blocks (80–128px section padding on desktop).
 - **Signature move:** `Bold Poppins headline with one <em>italic</em> word` → the `<em>` renders in Baskerville italic. Contrast does the heavy lifting. Do NOT use Baskerville upright as a text serif.
 - **Playful flourishes:** Repeated-letter emphasis on headers ("hellllllo 2025", "goooodbye APAC") is *part* of the brand voice — used on cover/section slides, never in body copy. Strikethrough as humor ("doubling ~~doubling~~ tripling down") is also a recognised pattern — see the cross-out annotation.
-- **Emoji typographic storytelling:** an emoji can stand in for one charged word inside a Poppins line — `We turn opinion into 📈 influence`, `counsel without conviction is just 🤷`. Wrap the glyph in `.tha-emoji` so it rides the baseline (not above the line), and always add `role="img" aria-label="<the word it replaces>"` for screen readers. **In place of a word only** — never as bullets, icons, or decoration — and ≤ 3 per surface (the voice rule). The sentence must still read perfectly if you swapped the word back in. See `preview/brand-emoji-typography.html`.
+- **Emoji typographic storytelling:** an emoji can stand in for one charged word inside a Poppins line — `We turn opinion into 📈 influence`, `counsel without conviction is just 🤷`. Wrap the glyph in `.tha-emoji` so it rides the baseline (not above the line), and always add `role="img" aria-label="<the word it replaces>"` for screen readers. **In place of a word only** — never as bullets, icons, or decoration — and ≤ 3 per surface (the voice rule). This governs the unicode `.tha-emoji` move; Fluent emoji as slide graphics or row markers are covered by `CLAUDE.md §8`. The sentence must still read perfectly if you swapped the word back in. See `preview/brand-emoji-typography.html`.
 
 ### Spacing
 - 4px base scale (`--s-1` through `--s-32`).
@@ -347,7 +353,7 @@ A seventh annotation technique — not an SVG asset, but a CSS overlay applied *
 ### Italic emphasis vocabulary
 When choosing which word to italicize in a Poppins headline, prefer words that carry weight: *Trust, Influence, Adaptability, AI, judgment, strategic, intelligence, leadership, geopolitics, culture, society, relationships, people, clarity, complexity, attention, visibility, proximity, uncertainty.* Pick for sound and meaning, not grammar.
 
-**No other decorative line work.** Wavy lines, squiggly arrows, decorative flourishes outside the 5-category annotation library are banned. The Storyline squiggle is the only "wavy" element — and it has its own two strict uses (see above).
+**No other decorative line work.** Wavy lines, squiggly arrows, decorative flourishes outside the 6-category annotation library are banned. The Storyline squiggle is the only "wavy" element — and it has its own two strict uses (see above).
 
 ### Animation
 - **Rare and intentional.** No parallax, no scroll-jacking, no decorative loops.
@@ -358,7 +364,7 @@ When choosing which word to italicize in a Poppins headline, prefer words that c
 ### Hover states
 - **Buttons (solid navy):** background shifts to navy-600 (lighter), lime "underline" bar animates in beneath.
 - **Buttons (lime):** background shifts to lime-400, navy text stays.
-- **Links:** color shifts from purple → lavender; underline thickens from 1.5px to 2px.
+- **Links:** on light surfaces color shifts from purple → navy and the underline thickens from 1.5px to 2px (lavender on paper is 2.9:1, so it is not a hover color on light).
 - **Cards:** no lift, no shadow bump. Instead, the card's internal accent rule (lime or lavender) extends 8px to the right. Understated.
 
 ### Press states
@@ -433,7 +439,7 @@ The brand's *real* iconographic language is the library of **76 hand-drawn annot
 - **Never:**
   - Recolor beyond the supplied variants.
   - Stretch, skew, or rotate.
-  - Use the white+lime reverse on any background (deprecated).
+  - Use the white+lime reverse on any background (deprecated; the `*-white-lime.svg` files remain only so legacy decks still open).
   - Place on busy photography without a navy overlay.
   - Reproduce smaller than 24 px tall (horizontal) or 32 px (stacked).
 
@@ -445,7 +451,7 @@ The brand's *real* iconographic language is the library of **76 hand-drawn annot
 - **No codebase or website** was attached, so the `ui_kits/website/` interpretation is derived from the brand guidelines — not a 1:1 recreation of a live property.
 - **Iconography is Lucide** as a safe default. If Hoffman has a custom icon set, flag and I'll integrate.
 - **Photography placeholders** — I've used unsplash-style placeholders in UI kit mocks. Swap with real talent/campaign photography.
-- Color accessibility: **lime on white fails WCAG for text.** I've already gated `--fg-accent` to the darker lime-600 for this reason. Design flags lime-on-white warnings in future QA.
+- Color accessibility: **lime on white fails WCAG for text.** `--fg-accent` points at lime-700 (#6B7800), which clears AA; lime-600 (#A7BC00) does not (2.1:1) and is kept for non-text accents. Design flags lime-on-white warnings in future QA.
 
 ---
 

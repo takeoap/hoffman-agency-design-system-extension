@@ -15,6 +15,8 @@ catalog.
 - `preview/*.html`, `slides/*.html`, and `templates/**/*.dc.html` for visible
   catalog cards and reusable artifacts.
 - `assets/` and `fonts/` when the brand assets themselves change.
+- `tools/build_powerpoint_template.py` for the PowerPoint template. Never edit
+  `templates/powerpoint/Hoffman.potx` by hand; change the spec and rebuild.
 
 ## Generated Files
 
@@ -46,6 +48,25 @@ npm run smoke
 ```
 
 `npm test` runs both validation and smoke checks.
+
+## PowerPoint Template
+
+`templates/powerpoint/Hoffman.potx` and `layouts.json` are generated:
+
+```bash
+python3 tools/build_powerpoint_template.py
+```
+
+```bash
+python3 tools/build_powerpoint_gallery.py
+```
+
+The first needs only the Python standard library. The second (the filled
+gallery deck) needs `python-pptx` and `Pillow`. Layout geometry is authored in
+px on a 1920x1080 canvas, the same as the HTML deck. After adding or renaming a
+layout, list it in `POWERPOINT.md` section 4 (the validator checks this), open
+the gallery in PowerPoint to confirm it renders, and refresh
+`Hoffman-layouts.jpg`.
 
 ## Adding A Preview Card
 

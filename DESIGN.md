@@ -20,7 +20,7 @@ colors:
   # Lime as a discipline
   accent:       "#D2EB00"
   on-accent:    "#182D43"
-  accent-strong: "#A7BC00"  # WCAG-safe lime for text on light bg
+  accent-strong: "#6B7800"  # Text-safe lime on light (4.7:1 on paper). Lime-600 #A7BC00 is 2.1:1 — non-text accents only
 
   # Secondaries — each gets ~10% of any WEB layout (ratio does NOT apply to slides/decks — see Colors section)
   secondary:    "#CB65FF"   # Lavender
@@ -357,14 +357,14 @@ The palette has **two primaries doing structural work** and **four secondaries u
 - **Slides / office docs** — **the 30/30/10… ratio does NOT apply.** A deck moves through the *whole* palette deliberately: each section/divider, audience, or theme can own its own full-color surface (teal section, purple section, lime section, violet section…), so color carries structure and the deck never looks navy-paper-uniform. The only color rules that still bind on slides are **WCAG contrast** and **one dominant color per individual slide** (so each slide still has a clear mood — variety lives *across* slides, not within one). See `CLAUDE.md §0`.
 
 - **Primary (`{colors.primary}` — Navy)** is the structural color: section backgrounds, body type, hairline rules. Pair with `{colors.on-primary}` for type.
-- **Primary accent (`{colors.accent}` — Lime)** is the hero accent. Used in short bursts: underlines, highlights, the storyline squiggle, a single CTA button, the eyebrow dot. **Lime fails WCAG as text on white** — for lime-toned text on light backgrounds, use `{colors.accent-strong}` (#A7BC00).
+- **Primary accent (`{colors.accent}` — Lime)** is the hero accent. Used in short bursts: underlines, highlights, the storyline squiggle, a single CTA button, the eyebrow dot. **Lime fails WCAG as text on white** — for lime-toned text on light backgrounds, use `{colors.accent-strong}` (#6B7800).
 - **Secondary (`{colors.secondary}` — Lavender)** and **tertiary (`{colors.tertiary}` — Purple)** are the warm accent pair. Lavender on navy is high-energy; purple as a full-bleed section is a confident editorial pause. They may sit on each other — and, now, on the cool pair too (see Rules).
 - **Quaternary (`{colors.quaternary}` — Cyan)** and **quinary (`{colors.quinary}` — Teal)** are the cool accent pair. Teal makes a credible alternate section background; cyan reads well on teal and vice versa. Every secondary is a viable **surface**, not just an accent — see `preview/brand-color-pairings.html`.
 - **Neutral (`{colors.neutral}` — Paper)** is the default surface — a warm off-white, never `#FFFFFF`. Pure white reads clinical against this palette.
 
 **Two-surface model (pick one per surface, don't mix).** Elevation comes from a *page vs. raised* pairing, not from shadow: (a) the **default** — page is warm **Paper** (`{colors.neutral}`), raised cards are pure **White** (`{colors.neutral-strong}`); or (b) the **white theme** (`.tha-theme-white`) — page is pure **White**, raised cards are warm **Sand** (`{colors.neutral-sand}` #F1EFE7). Never sit a paper card on a paper page — the ~1.5% delta is too faint to read as elevation. See `preview/brand-surfaces.html`.
 
-**Rules.** No gradients — a "gradient" is two colors split hard. **Any two brand colors may be combined as surface + type — across the warm/cool pairs included — wherever the pair clears WCAG** (≥ 4.5 for body, ≥ 3 for large/bold; check `preview/brand-color-pairings.html`). The old "never cross the pairs" rule is retired: contrast is the gate, not pairing. Lead a layout with one dominant secondary "mood", then add a second color as accent/type. **Color as surface:** every brand color can be a section background as a bold color block — pair lime/cyan surfaces with navy type, navy/purple/teal surfaces with white or a light accent. The 2-color (navy + lime) logo sits on navy, lime, or paper only; on any secondary-color background, use the 1-color white logo.
+**Rules.** No gradients — a "gradient" is two colors split hard. **Any two brand colors may be combined as surface + type — across the warm/cool pairs included — wherever the pair clears WCAG** (≥ 4.5 for body, ≥ 3 for large/bold; check `preview/brand-color-pairings.html`). The old "never cross the pairs" rule is retired: contrast is the gate, not pairing. Lead a layout with one dominant secondary "mood", then add a second color as accent/type. **Color as surface:** every brand color can be a section background as a bold color block — pair lime/cyan surfaces with navy type, navy/purple/teal surfaces with white or a light accent. The logo follows the background: 2-color (navy + lime) on paper / light; 1-color navy on lime; 1-color white on navy and on any secondary color. The white + lime reverse is retired.
 
 ## Typography
 
@@ -465,6 +465,7 @@ Still banned: **raw unicode emoji** as icons/bullets (platform-inconsistent — 
 **Templates** (`templates/`) — starting points a consuming project copies:
 - `deck/` — the **48-layout** presentation library (codes L01–L51) — the ONE deck template; carries the Presenter/Document **Mode** toggle + the balloon cover. Slide medium — governed by `CLAUDE.md` + `LAYOUTS.md`, not the web rules above.
 - `one-pager/` — print, US Letter.
+- `powerpoint/` — the native PowerPoint template (`Hoffman.potx`: theme, master, 35 named layouts), a filled layout gallery, and `layouts.json`. Governed by `POWERPOINT.md`.
 - `social-tile/` — square social post.
 
 Live spec/preview cards for every token group and component live in `preview/*.html` (surfaced in the Design System tab).

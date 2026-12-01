@@ -8,7 +8,8 @@ route.
 
 | User asks for | Read | Start from | Key rule |
 |---|---|---|---|
-| Presentation, pitch, deck, slide, PowerPoint, Keynote | `CLAUDE.md`, then `LAYOUTS.md` | `templates/deck/Deck.dc.html` | Slides override web spacing/type. Fill the 1920x1080 frame. |
+| A PowerPoint file: working in the PowerPoint add-in, restyling an existing deck, data to slides | `POWERPOINT.md` | `templates/powerpoint/Hoffman.potx` | Use the named layouts and theme. Do not rebuild the HTML template in shapes. |
+| HTML presentation, pitch, deck, slide, Keynote | `CLAUDE.md`, then `LAYOUTS.md` | `templates/deck/Deck.dc.html` | Slides override web spacing/type. Fill the 1920x1080 frame. |
 | Marketing website, landing page, brand page | `README.md`, `DESIGN.md` | `ui_kits/website/index.html` | Web can breathe. Use website components and real imagery/placeholders. |
 | Product app, dashboard, admin, portal, workflow tool | `DESIGN.md`, `ui_kits/app/COMPONENTS.md` | `ui_kits/app/index.html` | Dense, calm, scannable UI. Use app primitives, not marketing heroes. |
 | Social tile or carousel | `README.md`, `PROMPTS.md` | `templates/social-tile/SocialTile.dc.html` | One idea per tile, big type, fixed safe zone. |
@@ -20,8 +21,8 @@ route.
 - Use Poppins for structure and body.
 - Use Libre Baskerville italic only, usually one word or phrase inside a Poppins headline.
 - Use navy `#182D43` and lime `#D2EB00` as the structural pair.
-- Lavender, purple, cyan, and teal are allowed as full surfaces when contrast passes.
-- Never use lime text on white; use `--fg-accent` / `#A7BC00` or navy.
+- Lavender, purple, cyan, and teal are allowed as full surfaces when contrast passes: navy type on lime, cyan and lavender; white/paper type on navy, purple and teal.
+- Never use lime text on white; use navy, or `--fg-accent` / `#6B7800` for a lime-toned label.
 - Use the Storyline mark correctly: boxed monogram on light/non-navy, line variant as a background layer on navy/dark.
 - Use real imagery first. If unavailable, use labelled `.tha-placeholder` blocks with exact generate dimensions.
 - Keep copy smart, human, energetic, distilled, bold, creative, and authentic. No agency jargon.
@@ -35,6 +36,7 @@ route.
 - Use imagery by default.
 - Use one Microsoft Fluent emoji as a storytelling device when it is the slide's graphic beat.
 - Never use web max widths or 16px body type.
+- Where the HTML template and `CLAUDE.md` disagree, `CLAUDE.md` wins.
 
 **Marketing Web**
 

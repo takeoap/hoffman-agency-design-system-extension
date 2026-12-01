@@ -28,10 +28,10 @@ A short list to run through before shipping any branded surface — slide, socia
 
 - [ ] **Web / social only:** on-canvas palette respects 30/30/10/10/10/10 ratio (Navy / Lime / Lavender / Purple / Cyan / Teal). **Decks/docs are exempt** — a deck should move through the full palette (a different surface per section/theme); the only color gates on slides are WCAG contrast + one dominant color per slide.
 - [ ] Lead with **one dominant secondary** as the layout's (or slide's) mood; a second brand color may join as accent or type
-- [ ] **Cross-pair combinations are allowed** (e.g. lavender + teal, cyan + purple) — *if* the pair clears WCAG (`preview/brand-color-pairings.html`)
+- [ ] **Cross-pair combinations are allowed** (e.g. cyan on purple, lime on teal) — *if* the pair clears WCAG; lavender on teal (2.3:1) does not (`preview/brand-color-pairings.html`)
 - [ ] Color-on-color type clears WCAG: **≥ 4.5 body, ≥ 3 large/bold** — never type-on-type below 3:1
-- [ ] Colored **surfaces** use a WCAG-passing brand color as type — paper and navy aren't the only backgrounds (lime/cyan surface → navy type; navy/purple/teal surface → white/light type)
-- [ ] Lime text on white? → switched to `--fg-accent` (#A7BC00)
+- [ ] Colored **surfaces** use a WCAG-passing brand color as type — paper and navy aren't the only backgrounds (lime/cyan/lavender surface → navy type; navy/purple/teal surface → white/light type)
+- [ ] Lime text on white? → switched to navy, or `--fg-accent` (#6B7800) for a lime-toned label. `--tha-lime-600` (#A7BC00) is 2.1:1 — non-text accents only
 - [ ] Text/background pair clears WCAG AA (≥ 4.5, or ≥ 3 for ≥24px) — check `preview/brand-contrast-matrix.html`; lime & cyan are backgrounds, never text on light
 - [ ] No gradients, no three-color washes, no glows
 
@@ -47,10 +47,11 @@ A short list to run through before shipping any branded surface — slide, socia
 - [ ] Photo placeholder labels use the required format: `Type · Aspect · generate W×Hpx` (for example, `Portrait · 4:5 · generate 1080×1350px`)
 - [ ] Placeholder ratio matches the real asset (`--16x9` / `--1x1` / `--4x5` / `--icon`, etc.); `.on-dark` on navy
 
-## Emoji typography
+## Emoji typography (unicode emoji typed into copy)
 
 - [ ] Emoji only **in place of a word**, wrapped in `.tha-emoji`, with `role="img" aria-label="<word>"`
 - [ ] ≤ 3 emoji per surface; never used as bullets, icons, or decoration
+- [ ] **Slides:** a Fluent emoji as the slide's one graphic, or one per row as a consistent set of markers, is allowed and expected (`CLAUDE.md §8`) — one device per slide, never a decorative stack
 
 ## Logo
 
@@ -73,7 +74,7 @@ A short list to run through before shipping any branded surface — slide, socia
 - [ ] Mark color is **contextual** — contrasts with both the text and the background where it sits (the cross-out only reads if it's the opposite color of the word)
 - [ ] Stroke 3–5px, lime, lavender, navy or any brand color chosen for contrast
 - [ ] No wavy lines or squiggly arrows outside this set
-- [ ] No emoji, no unicode pictograms
+- [ ] A hand-drawn mark is never swapped for an emoji or unicode pictogram (emoji have their own rules above)
 
 ## Layout
 
@@ -100,6 +101,8 @@ A short list to run through before shipping any branded surface — slide, socia
 | Vertical story (IG, TikTok) | 1080 × 1920 px |
 | Web hero | 1440 × 900 px design canvas |
 | Print A4 | 210 × 297 mm at 300 DPI |
+| Print US Letter | 8.5 × 11 in (the `templates/one-pager/` default) |
+| PowerPoint | 13.333 × 7.5 in — start from `templates/powerpoint/Hoffman.potx` (see `POWERPOINT.md`) |
 
 Safe zone on social tiles: keep critical content **≥ 80px from all four edges** (the same 80px rule used for series numbering).
 

@@ -35,7 +35,7 @@ What type may sit on each surface (pre-validated, follow exactly):
 - On Lavender: Navy (body), Purple #6103B9 (large/bold only), white (large/bold only — prefer navy).
 - On Cyan: Navy (body), Teal #145F7B (any size), Purple (any size). NEVER white on cyan.
 - On Lime: Navy only (body and display), Purple (large/bold). NEVER white on lime.
-- On Paper/White: Navy (body), Purple (any size), Teal (any size), dark lime #A7BC00 for lime-toned accents. NEVER bright lime #D2EB00 as text on white.
+- On Paper/White: Navy (body), Purple (any size), Teal (any size), dark lime #6B7800 for lime-toned text (#A7BC00 only for non-text accents). NEVER bright lime #D2EB00 as text on white.
 
 Combination rules: one dominant surface color per tile, plus at most one accent color in the type (e.g. navy surface, white headline, the italic word in lime). Cross-pollinating warm and cool (cyan on purple, lime on teal) is encouraged — the pairs above already pass contrast. Never let three or more colors compete on one tile.
 

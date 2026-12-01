@@ -249,6 +249,83 @@ function validateGuidelinesDeck() {
   }
 }
 
+function luminance(hex) {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+
+function contrast(a, b) {
+  const x = luminance(a);
+  const y = luminance(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
+// The text-accent token is documented as safe for text on light surfaces. Hold it to that.
+function validateAccentContrast() {
+  const css = read('colors_and_type.css');
+  const resolve = (name, depth = 0) => {
+    const match = new RegExp(`${escapeRegExp(name)}:\\s*([^;]+);`).exec(css);
+    if (!match || depth > 5) return null;
+    const value = match[1].trim();
+    const ref = /^var\((--[\w-]+)\)$/.exec(value);
+    if (ref) return resolve(ref[1], depth + 1);
+    return /^#[0-9a-fA-F]{6}$/.test(value) ? value : null;
+  };
+  const accent = resolve('--fg-accent');
+  if (!accent) {
+    fail('colors_and_type.css: could not resolve --fg-accent to a hex colour');
+    return;
+  }
+  for (const surface of ['--tha-paper', '--tha-white']) {
+    const bg = resolve(surface);
+    if (!bg) continue;
+    const ratio = contrast(accent, bg);
+    if (ratio < 4.5) {
+      fail(`colors_and_type.css: --fg-accent (${accent}) is ${ratio.toFixed(2)}:1 on ${surface}; text on light needs 4.5:1`);
+    }
+  }
+}
+
+// The PowerPoint template is generated; its index must exist and every layout must be documented.
+function validatePowerPoint() {
+  const folder = 'templates/powerpoint';
+  for (const file of ['Hoffman.potx', 'Hoffman-layout-gallery.pptx', 'layouts.json']) {
+    if (!exists(`${folder}/${file}`)) fail(`${folder}/${file} is missing — run python3 tools/build_powerpoint_template.py`);
+  }
+  if (!exists('POWERPOINT.md')) {
+    fail('POWERPOINT.md is missing');
+    return;
+  }
+  if (!exists(`${folder}/layouts.json`)) return;
+
+  let index;
+  try {
+    index = JSON.parse(read(`${folder}/layouts.json`));
+  } catch (error) {
+    fail(`${folder}/layouts.json: ${error.message}`);
+    return;
+  }
+
+  const guide = read('POWERPOINT.md');
+  const names = new Set();
+  for (const layout of index.layouts || []) {
+    if (names.has(layout.name)) fail(`${folder}/layouts.json: duplicate layout name "${layout.name}"`);
+    names.add(layout.name);
+    if (!guide.includes('`' + layout.name + '`')) {
+      fail(`POWERPOINT.md: layout "${layout.name}" is in the template but not listed in section 4`);
+    }
+  }
+  const listed = guide.match(/`((?:L\d+b?|Title only|Blank) [^`]*·[^`]*)`/g) || [];
+  for (const item of listed) {
+    const name = item.slice(1, -1);
+    if (!names.has(name)) fail(`POWERPOINT.md: lists layout "${name}", which is not in the template`);
+  }
+  for (const asset of ['logo-horizontal-white.png', 'logo-horizontal-navy.png', 'logo-horizontal-navy-lime.png', 'storyline-line-lime.png']) {
+    if (!exists(`assets/powerpoint/${asset}`)) fail(`assets/powerpoint/${asset} is missing (the template build embeds it)`);
+  }
+}
+
 function main() {
   let manifest;
   try {
@@ -265,6 +342,8 @@ function main() {
   validateUiKitReadme('ui_kits/app');
   validateDeckTemplate();
   validateGuidelinesDeck();
+  validateAccentContrast();
+  validatePowerPoint();
 
   if (errors.length) {
     console.error('Design-system validation failed:');
@@ -274,6 +353,9 @@ function main() {
 
   console.log('Design-system validation passed.');
   console.log(`Checked ${(manifest.components || []).length} components, ${(manifest.cards || []).length} cards, and ${(manifest.templates || []).length} templates.`);
+  if (exists('templates/powerpoint/layouts.json')) {
+    console.log(`Checked ${JSON.parse(read('templates/powerpoint/layouts.json')).layouts.length} PowerPoint layouts against POWERPOINT.md.`);
+  }
 }
 
 main();

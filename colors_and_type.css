@@ -72,7 +72,8 @@
   --tha-navy-100:    #E4E9EF;
   --tha-navy-050:    #F3F5F8;
 
-  --tha-lime-600:    #A7BC00;
+  --tha-lime-700:    #6B7800;  /* text-safe lime on light: 4.7:1 on paper, 4.9:1 on white */
+  --tha-lime-600:    #A7BC00;  /* non-text accents only (borders, icon strokes): 2.1:1 on white */
   --tha-lime-500:    #D2EB00;  /* = lime */
   --tha-lime-400:    #DFEF4B;
   --tha-lime-200:    #EEF7A2;
@@ -95,7 +96,7 @@
   --fg-3:            var(--tha-navy-400);    /* tertiary / meta */
   --fg-on-dark:      var(--tha-paper);
   --fg-on-dark-2:    var(--tha-navy-200);
-  --fg-accent:       var(--tha-lime-600);    /* accessible on light */
+  --fg-accent:       var(--tha-lime-700);    /* lime-toned TEXT on light — clears WCAG AA (lime-600 does not) */
   --fg-link:         var(--tha-purple);
 
   --bg-1:            var(--tha-paper);       /* PAGE — default theme: warm paper */
@@ -206,7 +207,7 @@
 .tha-scope h4 { font: var(--h4); margin: 0 0 var(--s-2); }
 .tha-scope p  { font: var(--body); margin: 0 0 var(--s-4); max-width: 68ch; }
 .tha-scope a  { color: var(--fg-link); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-.tha-scope a:hover { color: var(--tha-violet); }
+.tha-scope a:hover { color: var(--tha-navy); text-decoration-thickness: 2px; } /* lavender on paper is 2.9:1 — hover darkens instead */
 .tha-scope code { font: var(--code); background: var(--bg-3); padding: 2px 6px; border-radius: var(--radius-1); }
 .tha-scope blockquote { font: var(--quote); color: var(--fg-1); margin: var(--s-8) 0; border: 0; }
 /* Inline emphasis: <em> inside any heading/body becomes Baskerville italic. */

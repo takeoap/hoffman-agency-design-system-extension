@@ -60,7 +60,7 @@ function main() {
     manifest = {};
   }
 
-  for (const docPath of ['LLM_ENTRYPOINT.md', 'ANTI_PATTERNS.md', 'ui_kits/app/COMPONENTS.md']) {
+  for (const docPath of ['LLM_ENTRYPOINT.md', 'ANTI_PATTERNS.md', 'POWERPOINT.md', 'ui_kits/app/COMPONENTS.md']) {
     if (!exists(docPath)) fail(`Required LLM guidance file is missing: ${docPath}`);
   }
 
