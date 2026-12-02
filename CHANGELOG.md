@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-02
+
+### Changed
+
+- README: added an "Ownership and credits" section. It credits Nicolas Chan as the
+  original author, names the current owner and maintainer, says how to propose
+  changes, and links the upstream repository this fork comes from.
+
 ## 2026-12-01
 
 ### What these changes improve

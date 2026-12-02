@@ -4,13 +4,20 @@ An integrated communications agency for tech brands. Hoffman helps companies tur
 
 The brand voice is **smart, human and energetic** — professional without feeling stiff, bold without becoming noisy.
 
+## Ownership and credits
+
+- **Created by Nicolas Chan**, who designed and built the original design system while at The Hoffman Agency. The brand foundation in this repository is that work.
+- **Owned and maintained by Takeo Apitzsch** ([takeoap](https://github.com/takeoap)) at The Hoffman Agency. Nicolas is no longer the contact for this system.
+- **Changes and questions:** open a pull request on this repository, or contact the maintainer. `CONTRIBUTING.md` explains what to edit and how to validate it.
+- **Upstream:** this repository is a fork of [TheHoffmanAgency/hoffman-agency-design-system](https://github.com/TheHoffmanAgency/hoffman-agency-design-system). Current work happens here.
+
 ## About this fork
 
-This fork builds on [Neekchan's original Hoffman Agency design system](https://github.com/neekchan/hoffman-agency-design-system). It keeps the same brand foundation: colors, typography, logo assets, Storyline motif, annotation library, deck rules, templates, and voice.
+This fork builds on [the original Hoffman Agency design system by Nicolas Chan](https://github.com/TheHoffmanAgency/hoffman-agency-design-system). It keeps the same brand foundation: colors, typography, logo assets, Storyline motif, annotation library, deck rules, templates, and voice.
 
 The difference is operational readiness. This version is tuned for the way the system is now used: pointing Claude, ChatGPT, or another LLM at the repo and asking it to build slides, pages, decks, or prototypes that stay on brand.
 
-| Area | Neekchan original | This fork |
+| Area | Original | This fork |
 |---|---|---|
 | Brand foundation | Original Hoffman visual and verbal system | Preserved, not redesigned |
 | LLM guidance | Full design rules, but agents had to infer which file mattered | Adds `LLM_ENTRYPOINT.md`, stronger README routing, and `ANTI_PATTERNS.md` for common LLM failures |
@@ -20,7 +27,7 @@ The difference is operational readiness. This version is tuned for the way the s
 | Validation | No dependency-free repo check | Adds `npm run validate`, `npm run smoke`, and `npm test` |
 | Maintenance | Informal generated-file rules | Adds `CONTRIBUTING.md` and `CHANGELOG.md` so future changes are easier to review |
 
-In short: Neekchan's version is the source brand system. This fork is the LLM-ready, validated working copy for generating Hoffman-branded artifacts more reliably.
+In short: the original is the source brand system. This fork is the LLM-ready, validated working copy for generating Hoffman-branded artifacts more reliably.
 
 > ### ⚠ Two media, two rule sets — read before building
 > This system serves **web** and **slides/office docs**, which have different layout physics. Most of this README (type scale, spacing, "generous whitespace," "more air," 1240px max-width, sparse imagery) describes the **WEB / social** posture.
